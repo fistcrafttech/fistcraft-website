@@ -38,9 +38,10 @@ assets/
 app/
   app.module.js               Modules, APP_CONFIG, versioned() helper, layout lazy module
   app.routes.js               $stateProvider states (one per page, each with its own lazy-load resolve) + transition hooks
-  views/                      ALL templates: header.html, footer.html, <page>.html
+  views/                      ALL templates: header.html, footer.html, hero-carousel.html, <page>.html
   controllers/                ALL controllers: header, footer, <page>.controller.js
   services/                   ALL services: content.service.js, contact.service.js (lazy-loaded by the states that need them)
+  directives/                 ALL directives: hero-carousel.directive.js (fcHeroCarousel, used on Home)
   constants/                  navigation.constants.js (header menu + footer links)
 data/                         JSON content (the model layer)
 ```
@@ -63,7 +64,7 @@ ocLazyLoad never loads the same file twice, so states can share files (e.g. `con
 
 | State | URL | View / controller / CSS | Data resolve | In header menu |
 |-------|-----|-------------------------|--------------|----------------|
-| `home` | `#!/` | home | `steps` | ✓ |
+| `home` | `#!/` | home (+ hero carousel directive) | `slides`, `steps` | ✓ |
 | `fist-model` | `#!/fist-model` | fist-model | `steps` | ✓ |
 | `career-nucleus` | `#!/career-nucleus` | career-nucleus | | ✓ |
 | `about` | `#!/about` | about | `about` | ✓ |
@@ -118,6 +119,18 @@ Link to states with `ui-sref="about"` (or `ui-state="expr"` for dynamic names); 
    })
    ```
 5. Optionally add `{ label: '…', state: '<name>' }` to `NAV_ITEMS` / `FOOTER_LINKS` in `app/constants/navigation.constants.js`.
+
+## Home hero carousel
+
+`<fc-hero-carousel slides="vm.slides" interval="3000">` shows the slides from `data/home-slides.json`. Each slide has a badge, title + highlighted word, text, up to two action buttons (`state` = ui-router state) and a `visual`:
+
+| `visual.type` | Fields |
+|---------------|--------|
+| `pyramid` | `tiers`: labels from top to bottom |
+| `roadmap` | `heading`, `subheading`, `items`: `{ step, label, done }` |
+| `compare` | `before` / `after`: `{ title, points }` |
+
+It autoplays every 3 seconds, pauses on hover or keyboard focus, and supports arrows, dots, ←/→ keys and swipe. Autoplay is off for users who prefer reduced motion. Edit the JSON to change the content; no code changes needed.
 
 ## Open items
 

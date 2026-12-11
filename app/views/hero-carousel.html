@@ -1,0 +1,92 @@
+<section class="hero-carousel"
+         role="region"
+         aria-roledescription="carousel"
+         aria-label="FistCraft highlights"
+         ng-mouseenter="carousel.pause()"
+         ng-mouseleave="carousel.resume()"
+         ng-keydown="carousel.onKeydown($event)">
+
+  <div class="carousel-track">
+    <div class="carousel-slide"
+         ng-repeat="slide in carousel.slides track by slide.id"
+         ng-class="{'is-active': carousel.isActive($index)}"
+         role="group"
+         aria-roledescription="slide"
+         aria-label="{{$index + 1}} of {{carousel.slides.length}}"
+         aria-hidden="{{!carousel.isActive($index)}}">
+
+      <div class="container slide-grid">
+        <div class="slide-copy">
+          <span class="badge">{{slide.badge}}</span>
+          <h2 class="slide-title">{{slide.title}} <span>{{slide.highlight}}</span></h2>
+          <p class="slide-text">{{slide.text}}</p>
+          <div class="slide-actions">
+            <a ng-repeat="action in slide.actions track by action.state"
+               ui-state="action.state"
+               class="btn"
+               ng-class="action.primary ? 'btn-primary' : 'btn-outline'">{{action.label}}</a>
+          </div>
+        </div>
+
+        <div class="slide-visual" ng-switch="slide.visual.type" aria-hidden="true">
+
+          <div class="visual-pyramid" ng-switch-when="pyramid">
+            <div class="pyramid-tier"
+                 ng-repeat="tier in slide.visual.tiers track by $index"
+                 ng-class="{'tier-base': $last}"
+                 ng-style="{'width': (48 + $index * 13) + '%', 'animation-delay': ($index * 90) + 'ms'}">
+              {{tier}}
+            </div>
+          </div>
+
+          <div class="visual-roadmap" ng-switch-when="roadmap">
+            <div class="roadmap-header">
+              <strong>{{slide.visual.heading}}</strong>
+              <small>{{slide.visual.subheading}}</small>
+            </div>
+            <ul class="roadmap-list">
+              <li ng-repeat="item in slide.visual.items track by item.step" ng-class="{'is-done': item.done}">
+                <span class="roadmap-dot">{{item.done ? '✓' : $index + 1}}</span>
+                <span class="roadmap-text">
+                  <strong>{{item.step}}</strong>
+                  <small>{{item.label}}</small>
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="visual-compare" ng-switch-when="compare">
+            <div class="compare-card compare-before">
+              <strong>{{slide.visual.before.title}}</strong>
+              <ul>
+                <li ng-repeat="point in slide.visual.before.points track by $index">{{point}}</li>
+              </ul>
+            </div>
+            <div class="compare-arrow">&rarr;</div>
+            <div class="compare-card compare-after">
+              <strong>{{slide.visual.after.title}}</strong>
+              <ul>
+                <li ng-repeat="point in slide.visual.after.points track by $index">{{point}}</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container carousel-controls">
+    <button type="button" class="carousel-arrow" ng-click="carousel.prev()" aria-label="Previous slide">&larr;</button>
+    <div class="carousel-dots">
+      <button type="button"
+              class="carousel-dot"
+              ng-repeat="slide in carousel.slides track by slide.id"
+              ng-class="{'is-active': carousel.isActive($index)}"
+              ng-click="carousel.goTo($index)"
+              aria-label="Go to slide {{$index + 1}}"
+              aria-current="{{carousel.isActive($index)}}"></button>
+    </div>
+    <button type="button" class="carousel-arrow" ng-click="carousel.next()" aria-label="Next slide">&rarr;</button>
+  </div>
+</section>

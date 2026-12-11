@@ -1,0 +1,62 @@
+[
+  {
+    "id": "fist-model",
+    "badge": "Career Navigation Framework",
+    "title": "Craft Your Future with Clarity &",
+    "highlight": "Purpose",
+    "text": "FistCraft bridges the gap between career uncertainty and goal achievement with our 5-step FIST Model: Explore, Plan, Learn, Connect and Act.",
+    "actions": [
+      { "label": "Explore the FIST Model", "state": "fist-model", "primary": true },
+      { "label": "Discover OpenFIST", "state": "openfist" }
+    ],
+    "visual": {
+      "type": "pyramid",
+      "tiers": ["Act", "Connect", "Learn", "Plan", "Explore"]
+    }
+  },
+  {
+    "id": "openfist",
+    "badge": "Free & Open Platform",
+    "title": "Plan Your Path with",
+    "highlight": "OpenFIST",
+    "text": "Discover opportunities that fit you, build a focused roadmap and learn through curated resources, free for every career aspirant.",
+    "actions": [
+      { "label": "See OpenFIST Features", "state": "openfist", "primary": true },
+      { "label": "How It Works", "state": "fist-model" }
+    ],
+    "visual": {
+      "type": "roadmap",
+      "heading": "My Career Roadmap",
+      "subheading": "One focused path at a time",
+      "items": [
+        { "step": "Explore", "label": "Discover roles that match your strengths", "done": true },
+        { "step": "Plan", "label": "Set milestones for your chosen path", "done": true },
+        { "step": "Learn", "label": "Build skills with curated resources", "done": false },
+        { "step": "Connect", "label": "Join peers and mentors", "done": false },
+        { "step": "Act", "label": "Prepare your resume and apply", "done": false }
+      ]
+    }
+  },
+  {
+    "id": "challenge",
+    "badge": "Stop Guessing. Start Acting.",
+    "title": "From Career Confusion to a",
+    "highlight": "Clear Plan",
+    "text": "Limited awareness and outside pressure push many aspirants onto the wrong path. FistCraft helps you find a path you will enjoy and act on it with confidence.",
+    "actions": [
+      { "label": "Read the Challenge", "state": "problem", "primary": true },
+      { "label": "Talk to Us", "state": "contact" }
+    ],
+    "visual": {
+      "type": "compare",
+      "before": {
+        "title": "Without a plan",
+        "points": ["Choices driven by pressure", "Wrong path realised too late", "No roadmap, no support"]
+      },
+      "after": {
+        "title": "With the FIST Model",
+        "points": ["Choices driven by awareness", "One clear, focused path", "Peers, mentors and action"]
+      }
+    }
+  }
+]

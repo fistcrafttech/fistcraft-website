@@ -8,6 +8,7 @@
   ContentService.$inject = ['$http', '$q', '$log', 'APP_CONFIG', 'versioned'];
   function ContentService($http, $q, $log, APP_CONFIG, versioned) {
     return {
+      getHomeSlides: function () { return get('home-slides'); },
       getFistSteps: function () { return get('fist-steps'); },
       getPainPoints: function () { return get('pain-points'); },
       getOpenFistFeatures: function () { return get('openfist-features'); },

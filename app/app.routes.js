@@ -21,9 +21,13 @@
               files: [
                 'assets/css/home.css',
                 'app/services/content.service.js',
+                'app/directives/hero-carousel.directive.js',
                 'app/controllers/home.controller.js'
               ].map(versioned)
             });
+          }],
+          slides: ['loadMyCtrl', '$injector', function (loadMyCtrl, $injector) {
+            return $injector.get('ContentService').getHomeSlides();
           }],
           steps: ['loadMyCtrl', '$injector', function (loadMyCtrl, $injector) {
             return $injector.get('ContentService').getFistSteps();
