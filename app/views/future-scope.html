@@ -1,0 +1,21 @@
+<div class="page-view page-future-scope section">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge badge-navy">Vision &amp; Scalability</span>
+      <h1>Future Scope of FistCraft</h1>
+      <p>Built for domain-agnostic adaptability and long-term impact across industries.</p>
+    </div>
+
+    <div class="highlight-banner">
+      <blockquote>&ldquo;{{vm.vision}}&rdquo;</blockquote>
+    </div>
+
+    <div class="grid-3">
+      <div class="card" ng-repeat="domain in vm.domains track by domain.code">
+        <div class="card-icon">{{domain.code}}</div>
+        <h3>{{domain.title}}</h3>
+        <p>{{domain.description}}</p>
+      </div>
+    </div>
+  </div>
+</div>

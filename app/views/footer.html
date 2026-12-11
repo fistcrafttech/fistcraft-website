@@ -1,0 +1,29 @@
+<footer class="site-footer" ng-controller="FooterController as footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="brand-text">
+        <span class="brand-fist-light">FIST</span><span class="brand-craft">CRAFT</span>
+      </div>
+      <p class="footer-tagline">{{footer.tagline}}</p>
+      <p class="footer-desc">
+        Empowering career aspirants to discover fulfilling paths, build structured roadmaps,
+        and take decisive action through the FIST framework.
+      </p>
+    </div>
+
+    <div class="footer-links" ng-repeat="column in footer.columns track by column.heading">
+      <h4>{{column.heading}}</h4>
+      <ul>
+        <li ng-repeat="link in column.links track by link.label">
+          <a ui-state="link.state">{{link.label}}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <p>&copy; {{footer.year}} FistCraft. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

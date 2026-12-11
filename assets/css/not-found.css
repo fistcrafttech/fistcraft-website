@@ -1,0 +1,11 @@
+.page-not-found .nf-code {
+  font-size: clamp(5rem, 14vw, 9rem);
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--navy-900), var(--orange-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.page-not-found h1 { color: var(--navy-900); margin: 1rem 0 0.5rem; }

@@ -1,0 +1,12 @@
+.page-openfist .card-icon { font-size: 0.85rem; }
+
+.page-openfist .feature-tag {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  background: var(--navy-100);
+  color: var(--navy-900);
+}

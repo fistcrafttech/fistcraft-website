@@ -1,0 +1,25 @@
+<div class="page-view page-problem section">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Problem Statement</span>
+      <h1>Why Career Aspirants Struggle Today</h1>
+      <p>Understanding the root causes of career misalignment and execution gaps.</p>
+    </div>
+
+    <div class="highlight-banner">
+      <blockquote>&ldquo;{{vm.statement}}&rdquo;</blockquote>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" ng-repeat="pain in vm.points track by pain.title">
+        <div class="card-icon" ng-class="{'navy': $odd}">{{$index + 1}}</div>
+        <h3>{{pain.title}}</h3>
+        <p>{{pain.description}}</p>
+      </div>
+    </div>
+
+    <div class="section-cta">
+      <a ui-sref="fist-model" class="btn btn-primary">See How the FIST Model Solves This &rarr;</a>
+    </div>
+  </div>
+</div>

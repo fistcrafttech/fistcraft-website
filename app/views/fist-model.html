@@ -1,0 +1,41 @@
+<div class="page-view page-fist-model section">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Transformative Framework</span>
+      <h1>The 5-Step FIST Model</h1>
+      <p>A transformative framework that helps individuals navigate their personal and professional journeys, guiding them towards growth and success.</p>
+    </div>
+
+    <div class="fist-layout">
+      <div>
+        <p class="pyramid-hint">Select a tier of the FIST pyramid to see its details:</p>
+        <div class="pyramid-stack" role="tablist" aria-label="FIST steps">
+          <button type="button" class="pyramid-tier"
+                  role="tab"
+                  ng-repeat="step in vm.pyramidOrder track by step.id"
+                  ng-class="['tier-' + step.theme, {'selected': vm.selected.id === step.id}]"
+                  ng-style="{'width': (100 - (step.id - 1) * 8) + '%'}"
+                  aria-selected="{{vm.selected.id === step.id}}"
+                  ng-click="vm.select(step)">
+            <span>Step {{step.id}}: {{step.name}}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="tier-detail-box" role="tabpanel" aria-live="polite">
+        <span class="tier-step-num">Pillar 0{{vm.selected.id}} of 05</span>
+        <h2>{{vm.selected.name}}</h2>
+        <p class="tier-summary">{{vm.selected.summary}}</p>
+        <ul class="check-list tier-highlights">
+          <li ng-repeat="point in vm.selected.highlights track by $index">{{point}}</li>
+        </ul>
+        <div class="tier-actions">
+          <button type="button" class="btn btn-outline" ng-click="vm.previous()" ng-disabled="vm.selected.id === 1">&larr; Previous</button>
+          <button type="button" class="btn btn-primary" ng-click="vm.next()" ng-if="vm.selected.id < 5">Next Step &rarr;</button>
+          <a ui-sref="openfist" class="btn btn-primary" ng-if="vm.selected.id === 5">Experience in OpenFIST</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

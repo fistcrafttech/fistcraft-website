@@ -1,0 +1,20 @@
+{
+  "vision": "We see immense potential in using this model to help individuals achieve their goals. It is not limited to any specific domain, and with minimal customization, we can scale it to support users across various fields.",
+  "domains": [
+    {
+      "code": "EDU",
+      "title": "Academic & Higher Education",
+      "description": "Helping students select majors, research tracks, and skill specializations with minimal framework customization."
+    },
+    {
+      "code": "TECH",
+      "title": "Technology & Creative Industries",
+      "description": "Scalable roadmaps for fast-evolving fields where continuous learning, portfolio building, and networking are critical."
+    },
+    {
+      "code": "ENT",
+      "title": "Entrepreneurship & Cross-Domain Growth",
+      "description": "Adapting the 5-step FIST workflow to guide founders, career switchers, and professionals across any sector."
+    }
+  ]
+}

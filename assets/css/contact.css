@@ -1,0 +1,52 @@
+.page-contact .contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.page-contact h1 {
+  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+  color: var(--navy-900);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.page-contact .contact-lead { font-size: 1.05rem; margin-bottom: 1.5rem; }
+.page-contact .contact-card:hover { transform: none; }
+
+.page-contact .form-group { display: grid; gap: 0.4rem; margin-bottom: 1.15rem; }
+.page-contact label { font-weight: 600; font-size: 0.9rem; color: var(--navy-900); }
+
+.page-contact input,
+.page-contact select,
+.page-contact textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  transition: var(--transition);
+}
+
+.page-contact textarea { resize: vertical; }
+
+.page-contact input:focus,
+.page-contact select:focus,
+.page-contact textarea:focus {
+  outline: none;
+  border-color: var(--orange-500);
+  box-shadow: 0 0 0 3px rgba(242, 100, 25, 0.15);
+}
+
+.page-contact .ng-invalid.ng-touched { border-color: var(--danger); }
+.page-contact .field-error { color: var(--danger); font-size: 0.82rem; font-weight: 600; }
+.page-contact .btn-block { width: 100%; }
+
+.page-contact .form-success { text-align: center; padding: 1.5rem 0; }
+.page-contact .form-success h3 { color: var(--success); }
+.page-contact .form-success .btn { margin-top: 1.25rem; }
+
+@media (max-width: 960px) {
+  .page-contact .contact-layout { grid-template-columns: 1fr; }
+}

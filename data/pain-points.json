@@ -1,0 +1,21 @@
+{
+  "statement": "Career aspirants often struggle to choose a path due to limited awareness, lack of guidance, and external pressures. Many end up on the wrong path, only realizing later that it's not what they enjoy. Additionally, they face challenges in achieving their goals, unable to collaborate or create a clear plan for success. This leaves them feeling uncertain and frustrated.",
+  "points": [
+    {
+      "title": "Limited Awareness & External Pressures",
+      "description": "Aspirants often make major career decisions without visibility into diverse options, driven instead by societal or peer expectations."
+    },
+    {
+      "title": "Delayed Realization of Mismatch",
+      "description": "Many invest significant time heading down the wrong career path, only discovering later that the work does not align with their interests."
+    },
+    {
+      "title": "Lack of Structured Planning",
+      "description": "Without a clear, step-by-step roadmap, ambitious goals remain abstract and difficult to execute."
+    },
+    {
+      "title": "Isolation & Frustration",
+      "description": "Inability to collaborate with peers or access guided support leaves learners feeling uncertain, stuck, and frustrated."
+    }
+  ]
+}

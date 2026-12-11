@@ -1,0 +1,29 @@
+<header class="site-header" ng-controller="HeaderController as header" ng-class="{'scrolled': header.isScrolled}">
+  <div class="route-progress" ng-show="routeLoading"></div>
+
+  <div class="container nav-container">
+    <a ui-sref="home" class="brand-logo" ng-click="header.closeMenu()">
+      <img src="assets/images/fistcraft-logo-sm.jpg" alt="FistCraft logo" class="logo-img" width="52" height="46" />
+      <div class="brand-text">
+        <span class="brand-fist">FIST</span><span class="brand-craft">CRAFT</span>
+      </div>
+    </a>
+
+    <nav id="main-nav" class="nav-links" ng-class="{'open': header.menuOpen}" aria-label="Main navigation">
+      <a ng-repeat="item in header.navItems track by item.state"
+         ui-state="item.state"
+         ui-sref-active="active"
+         ng-class="{'btn btn-primary nav-cta': item.isCta}"
+         ng-click="header.closeMenu()">{{item.label}}</a>
+    </nav>
+
+    <button type="button" class="mobile-toggle"
+            ng-click="header.toggleMenu()"
+            aria-label="Toggle menu" aria-controls="main-nav"
+            aria-expanded="{{header.menuOpen}}">
+      <span class="bar" ng-class="{'open': header.menuOpen}"></span>
+      <span class="bar" ng-class="{'open': header.menuOpen}"></span>
+      <span class="bar" ng-class="{'open': header.menuOpen}"></span>
+    </button>
+  </div>
+</header>

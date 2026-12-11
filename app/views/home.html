@@ -1,0 +1,61 @@
+<div class="page-view page-home">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Career Navigation Framework</span>
+        <h1>Craft Your Future with Clarity &amp; <span>Purpose</span></h1>
+        <p class="hero-lead">
+          FistCraft bridges the gap between career uncertainty and goal achievement with our
+          5-step FIST Model and the free, open OpenFIST platform.
+        </p>
+        <div class="hero-actions">
+          <a ui-sref="fist-model" class="btn btn-primary">Explore the FIST Model</a>
+          <a ui-sref="openfist" class="btn btn-outline">Discover OpenFIST</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/images/fistcraft-logo.jpg" alt="FistCraft pyramid: Explore, Plan, Learn, Connect, Act" width="640" height="569" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-navy">Why FistCraft</span>
+        <h2>From Career Confusion to Structured Execution</h2>
+        <p>A unified ecosystem built to guide aspirants from initial discovery all the way to measurable career outcomes.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" ng-repeat="item in vm.highlights track by item.title">
+          <div class="card-icon" ng-class="{'navy': $even}">{{item.code}}</div>
+          <h3>{{item.title}}</h3>
+          <p>{{item.description}}</p>
+          <a class="card-link" ui-state="item.state">{{item.linkLabel}} &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" ng-hide="true">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">The FIST Journey</span>
+        <h2>Five Steps. One Clear Path.</h2>
+      </div>
+
+      <ol class="step-strip">
+        <li ng-repeat="step in vm.steps track by step.id" ng-class="'step-' + step.theme">
+          <span class="step-num">0{{step.id}}</span>
+          <strong>{{step.name}}</strong>
+          <p>{{step.summary}}</p>
+        </li>
+      </ol>
+
+      <div class="section-cta">
+        <a ui-sref="fist-model" class="btn btn-primary">Dive Into Each Step &rarr;</a>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,35 @@
+.page-career-nucleus .nucleus-placeholder {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.page-career-nucleus .nucleus-placeholder:hover { transform: none; }
+.page-career-nucleus .section-cta { margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+.page-career-nucleus .nucleus-orbit {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 2rem;
+  border-radius: 50%;
+  border: 2px dashed rgba(242, 100, 25, 0.5);
+  display: grid;
+  place-items: center;
+  animation: nucleusSpin 18s linear infinite;
+}
+
+.page-career-nucleus .nucleus-core {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  animation: nucleusSpin 18s linear infinite reverse;
+}
+
+@keyframes nucleusSpin { to { transform: rotate(360deg); } }

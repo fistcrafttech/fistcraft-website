@@ -1,0 +1,32 @@
+[
+  {
+    "stepLabel": "01 • Explore",
+    "title": "Career Opportunity Discovery",
+    "description": "Explore career opportunities tailored to your background, skills, and interests using market data trends.",
+    "scopeNote": "Data trends up to 3 months old • Limited resources"
+  },
+  {
+    "stepLabel": "02 • Plan",
+    "title": "Focused Path Planning",
+    "description": "Build a structured roadmap for one career path at a time so you can stay focused and execute systematically.",
+    "scopeNote": "Single active path • Restricted access"
+  },
+  {
+    "stepLabel": "03 • Learn",
+    "title": "Curated Learning Gateways",
+    "description": "Access structured reference links and build essential skills through integrated third-party learning platforms.",
+    "scopeNote": "Third-party platform integration"
+  },
+  {
+    "stepLabel": "04 • Connect",
+    "title": "Community & Portal Access",
+    "description": "Connect and collaborate with fellow aspirants and professionals through curated external portals.",
+    "scopeNote": "Multi-portal connectivity"
+  },
+  {
+    "stepLabel": "05 • Act",
+    "title": "Job Readiness & Action Tools",
+    "description": "Utilize resume preparation and job readiness resources to take concrete, proactive steps toward your goals.",
+    "scopeNote": "Limited access to core readiness tools"
+  }
+]

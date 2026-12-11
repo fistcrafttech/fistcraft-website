@@ -1,94 +1,34 @@
 <!DOCTYPE html>
-<html lang="en" ng-app="fistCraftApp">
+<html lang="en" ng-app="fistCraftApp" ng-strict-di>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FistCraft | Explore • Plan • Learn • Connect • Act</title>
+  <meta name="description" content="FistCraft helps career aspirants Explore, Plan, Learn, Connect and Act with the 5-step FIST Model." />
+  <title ng-bind="pageTitle">FistCraft | Explore • Plan • Learn • Connect • Act</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/fistcraft-logo-sm.jpg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <!-- AngularJS & ngRoute -->
-  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
-  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular-route.min.js"></script>
-  <script src="app.js" defer></script>
+
+  <link rel="stylesheet" href="assets/css/default.css" />
 </head>
-<body ng-controller="MainController">
+<body ng-cloak>
 
-  <!-- Sticky Glassmorphism Header -->
-  <header class="site-header" ng-class="{'scrolled': isScrolled}">
-    <div class="container nav-container">
-      <a href="#!/" class="brand-logo" ng-click="closeMobileMenu()">
-        <img src="fistCraftLogo.jpg" alt="FistCraft Logo" class="logo-img" />
-        <div class="brand-text">
-          <span class="brand-fist">FIST</span><span class="brand-craft">CRAFT</span>
-        </div>
-      </a>
+  <div oc-lazy-load="'fistCraft.layout'">
+    <div ng-include="layoutViews.header"></div>
+  </div>
 
-      <!-- Desktop Navigation -->
-      <nav class="nav-links" ng-class="{'open': mobileMenuOpen}" aria-label="Main Navigation">
-        <a href="#!/" ng-class="{'active': isActive('/')}" ng-click="closeMobileMenu()">Home</a>
-        <a href="#!/problem" ng-class="{'active': isActive('/problem')}" ng-click="closeMobileMenu()">The Challenge</a>
-        <a href="#!/fist-model" ng-class="{'active': isActive('/fist-model')}" ng-click="closeMobileMenu()">FIST Model</a>
-        <a href="#!/openfist" ng-class="{'active': isActive('/openfist')}" ng-click="closeMobileMenu()">OpenFIST</a>
-        <a href="#!/future-scope" ng-class="{'active': isActive('/future-scope')}" ng-click="closeMobileMenu()">Future Scope</a>
-        <a href="#!/openfist" class="btn btn-primary nav-cta" ng-click="closeMobileMenu()">Launch OpenFIST</a>
-      </nav>
+  <main class="main-content" ui-view></main>
 
-      <!-- Mobile Hamburger Toggle -->
-      <button class="mobile-toggle" ng-click="toggleMobileMenu()" aria-label="Toggle Menu" aria-expanded="{{mobileMenuOpen}}">
-        <span class="bar" ng-class="{'open': mobileMenuOpen}"></span>
-        <span class="bar" ng-class="{'open': mobileMenuOpen}"></span>
-        <span class="bar" ng-class="{'open': mobileMenuOpen}"></span>
-      </button>
-    </div>
-  </header>
+  <div oc-lazy-load="'fistCraft.layout'">
+    <div ng-include="layoutViews.footer"></div>
+  </div>
 
-  <!-- SPA Dynamic View Container -->
-  <main class="main-content" ng-view autoscroll="true"></main>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <div class="brand-text footer-title">
-          <span class="brand-fist-light">FIST</span><span class="brand-craft">CRAFT</span>
-        </div>
-        <p class="footer-tagline">EXPLORE • PLAN • LEARN • CONNECT • ACT</p>
-        <p class="footer-desc">
-          Empowering career aspirants to discover fulfilling paths, build structured roadmaps, and take decisive action through the FIST framework.
-        </p>
-      </div>
-
-      <div class="footer-links">
-        <h4>Platform</h4>
-        <ul>
-          <li><a href="#!/">Overview</a></li>
-          <li><a href="#!/problem">Problem Statement</a></li>
-          <li><a href="#!/fist-model">The 5-Step FIST Model</a></li>
-          <li><a href="#!/openfist">OpenFIST Platform</a></li>
-          <li><a href="#!/future-scope">Future Scope</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-links">
-        <h4>Framework Pillars</h4>
-        <ul>
-          <li><a href="#!/fist-model">1. Explore Opportunities</a></li>
-          <li><a href="#!/fist-model">2. Plan Your Roadmap</a></li>
-          <li><a href="#!/fist-model">3. Learn Core Skills</a></li>
-          <li><a href="#!/fist-model">4. Connect & Network</a></li>
-          <li><a href="#!/fist-model">5. Act & Achieve</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <div class="container">
-        <p>&copy; {{currentYear}} FistCraft. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
-
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular-ui-router/1.0.30/angular-ui-router.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/oclazyload/1.1.0/ocLazyLoad.min.js"></script>
+  <script src="app/app.module.js"></script>
+  <script src="app/app.routes.js"></script>
 </body>
 </html>

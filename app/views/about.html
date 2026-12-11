@@ -1,0 +1,41 @@
+<div class="page-view page-about">
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-navy">About FistCraft</span>
+        <h1>Helping Aspirants Find, Plan &amp; Achieve the Right Career</h1>
+        <p>{{vm.about.intro}}</p>
+      </div>
+
+      <div class="grid-2 mission-grid">
+        <div class="highlight-banner">
+          <span class="badge">Our Mission</span>
+          <p>{{vm.about.mission}}</p>
+        </div>
+        <div class="highlight-banner vision">
+          <span class="badge">Our Vision</span>
+          <p>{{vm.about.vision}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">What We Stand For</span>
+        <h2>Our Values</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card" ng-repeat="value in vm.about.values track by value.code">
+          <div class="card-icon" ng-class="{'navy': $odd}">{{value.code}}</div>
+          <h3>{{value.title}}</h3>
+          <p>{{value.description}}</p>
+        </div>
+      </div>
+      <div class="section-cta">
+        <a ui-sref="contact" class="btn btn-primary">Work With Us</a>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,13 @@
+{
+  "intro": "FistCraft is a career navigation company. We help career aspirants move from uncertainty to measurable outcomes through the 5-step FIST Model: Explore, Plan, Learn, Connect and Act.",
+  "mission": "To give every career aspirant the clarity, structure and support to choose the right path and act on it with confidence.",
+  "vision": "A world where no one drifts into the wrong career for lack of awareness or guidance, and where a proven framework for growth is free and open to all.",
+  "values": [
+    { "code": "01", "title": "Clarity First", "description": "Decisions grounded in real awareness of options, not pressure or guesswork." },
+    { "code": "02", "title": "Structure Over Chaos", "description": "Big ambitions broken into focused, trackable roadmaps." },
+    { "code": "03", "title": "Open Access", "description": "Through OpenFIST, the core framework stays free and accessible to everyone." },
+    { "code": "04", "title": "Community", "description": "Growth happens faster together: we connect aspirants with peers and mentors." },
+    { "code": "05", "title": "Action & Achievement", "description": "Planning matters only when it turns into real career milestones." },
+    { "code": "06", "title": "Built to Scale", "description": "A domain-agnostic model that adapts to any field with minimal customization." }
+  ]
+}

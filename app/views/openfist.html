@@ -1,0 +1,22 @@
+<div class="page-view page-openfist section">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Free &amp; Open Platform</span>
+      <h1>OpenFIST Platform Capabilities</h1>
+      <p>OpenFIST gives users a free, open platform with access to the five-step FIST model to support their goal achievement.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card" ng-repeat="feature in vm.features track by feature.title">
+        <div class="card-icon" ng-class="{'navy': $even}">{{feature.stepLabel}}</div>
+        <h3>{{feature.title}}</h3>
+        <p>{{feature.description}}</p>
+        <span class="feature-tag">{{feature.scopeNote}}</span>
+      </div>
+    </div>
+
+    <div class="section-cta">
+      <a ui-sref="future-scope" class="btn btn-outline">Explore Future Scope &rarr;</a>
+    </div>
+  </div>
+</div>

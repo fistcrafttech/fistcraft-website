@@ -1,0 +1,4 @@
+.page-about .mission-grid .highlight-banner { margin-bottom: 0; }
+.page-about .highlight-banner.vision { background: linear-gradient(135deg, var(--orange-600), var(--orange-500)); }
+.page-about .highlight-banner.vision::after { background: rgba(11, 37, 69, 0.18); }
+.page-about .highlight-banner .badge { background: rgba(255, 255, 255, 0.15); color: #ffffff; }

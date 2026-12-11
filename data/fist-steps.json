@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "name": "Explore",
+    "theme": "navy",
+    "summary": "Identify and discover new career paths and opportunities aligned with who you are.",
+    "highlights": [
+      "Uncover emerging roles matched to your natural strengths and interests.",
+      "Break free from limited awareness and external peer or societal pressures.",
+      "Evaluate real-world career possibilities before committing years of effort."
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Plan",
+    "theme": "orange",
+    "summary": "Develop a clear roadmap to achieve your goals with structured milestones.",
+    "highlights": [
+      "Turn broad ambitions into step-by-step actionable career plans.",
+      "Focus deeply on one clear trajectory at a time without overwhelm.",
+      "Establish measurable checkpoints to track steady progress."
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Learn",
+    "theme": "orange",
+    "summary": "Acquire the essential skills required to succeed in your chosen path.",
+    "highlights": [
+      "Curated access to high-value reference links and learning resources.",
+      "Bridge skill gaps efficiently through trusted third-party learning platforms.",
+      "Focus on practical competencies demanded by your target path."
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Connect",
+    "theme": "orange",
+    "summary": "Build meaningful relationships and networks to support your journey.",
+    "highlights": [
+      "Collaborate with peers, mentors, and communities across career portals.",
+      "Overcome isolation by sharing insights and accountability.",
+      "Expand professional visibility in your chosen domain."
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Act / Achieve",
+    "theme": "orange",
+    "summary": "Take proactive, actionable steps towards realizing your goals.",
+    "highlights": [
+      "Execute with confidence using resume preparation and job readiness tools.",
+      "Convert preparation and learning into tangible career milestones.",
+      "Maintain momentum from initial exploration to final achievement."
+    ]
+  }
+]
