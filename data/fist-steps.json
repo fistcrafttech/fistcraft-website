@@ -14,44 +14,44 @@
     "id": 2,
     "name": "Plan",
     "theme": "orange",
-    "summary": "Develop a clear roadmap to achieve your goals with structured milestones.",
+    "summary": "Turn big ambitions into focused, trackable roadmaps.",
     "highlights": [
-      "Turn broad ambitions into step-by-step actionable career plans.",
-      "Focus deeply on one clear trajectory at a time without overwhelm.",
-      "Establish measurable checkpoints to track steady progress."
+      "Break your chosen path into clear, achievable milestones.",
+      "Set realistic timelines and measurable checkpoints.",
+      "Decide what to prioritise first and what can wait."
     ]
   },
   {
     "id": 3,
     "name": "Learn",
     "theme": "orange",
-    "summary": "Acquire the essential skills required to succeed in your chosen path.",
+    "summary": "Build the skills and knowledge your roadmap calls for.",
     "highlights": [
-      "Curated access to high-value reference links and learning resources.",
-      "Bridge skill gaps efficiently through trusted third-party learning platforms.",
-      "Focus on practical competencies demanded by your target path."
+      "Identify the skills your target role actually requires.",
+      "Follow a structured path instead of scattered learning.",
+      "Apply what you learn to real, practical work."
     ]
   },
   {
     "id": 4,
     "name": "Connect",
     "theme": "orange",
-    "summary": "Build meaningful relationships and networks to support your journey.",
+    "summary": "Grow faster together by connecting with peers and mentors.",
     "highlights": [
-      "Collaborate with peers, mentors, and communities across career portals.",
-      "Overcome isolation by sharing insights and accountability.",
-      "Expand professional visibility in your chosen domain."
+      "Meet aspirants walking a similar path.",
+      "Learn from mentors who have made the journey.",
+      "Build a support network that sustains progress."
     ]
   },
   {
     "id": 5,
-    "name": "Act / Achieve",
+    "name": "Act",
     "theme": "orange",
-    "summary": "Take proactive, actionable steps towards realizing your goals.",
+    "summary": "Turn planning into real career milestones.",
     "highlights": [
-      "Execute with confidence using resume preparation and job readiness tools.",
-      "Convert preparation and learning into tangible career milestones.",
-      "Maintain momentum from initial exploration to final achievement."
+      "Take decisive steps toward your target role.",
+      "Convert preparation into measurable outcomes.",
+      "Review results and loop back to Explore as you grow."
     ]
   }
 ]

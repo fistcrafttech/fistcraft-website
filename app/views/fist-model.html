@@ -7,33 +7,43 @@
     </div>
 
     <div class="fist-layout">
-      <div>
-        <p class="pyramid-hint">Select a tier of the FIST pyramid to see its details:</p>
-        <div class="pyramid-stack" role="tablist" aria-label="FIST steps">
-          <button type="button" class="pyramid-tier"
-                  role="tab"
-                  ng-repeat="step in vm.pyramidOrder track by step.id"
-                  ng-class="['tier-' + step.theme, {'selected': vm.selected.id === step.id}]"
-                  ng-style="{'width': (100 - (step.id - 1) * 8) + '%'}"
-                  aria-selected="{{vm.selected.id === step.id}}"
-                  ng-click="vm.select(step)">
-            <span>Step {{step.id}}: {{step.name}}</span>
-            <span aria-hidden="true">&rarr;</span>
-          </button>
+      <div class="fist-wheel" role="group" aria-label="FIST steps">
+        <svg class="wheel-ring" viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="ring-track" cx="50" cy="50" r="40"></circle>
+          <circle class="ring-progress" cx="50" cy="50" r="40" ng-attr-stroke-dasharray="{{vm.progressArc()}}"></circle>
+        </svg>
+
+        <div class="wheel-center" aria-hidden="true">
+          <span class="wheel-step">Step 0{{vm.selected.id}} / 0{{vm.steps.length}}</span>
+          <strong class="wheel-name">{{vm.selected.name}}</strong>
+          <span class="wheel-note">then loops back to {{vm.steps[0].name}}</span>
         </div>
+
+        <button type="button" class="wheel-node"
+                ng-repeat="node in vm.nodes track by node.step.id"
+                ng-class="{'is-active': node.step === vm.selected, 'is-done': node.step.id < vm.selected.id}"
+                ng-style="node.position"
+                aria-pressed="{{node.step === vm.selected}}"
+                ng-click="vm.select(node.step)">
+          <span class="node-num">{{node.step.id}}</span>
+          <span class="node-label">{{node.step.name}}</span>
+        </button>
       </div>
 
-      <div class="tier-detail-box" role="tabpanel" aria-live="polite">
-        <span class="tier-step-num">Pillar 0{{vm.selected.id}} of 05</span>
-        <h2>{{vm.selected.name}}</h2>
-        <p class="tier-summary">{{vm.selected.summary}}</p>
-        <ul class="check-list tier-highlights">
-          <li ng-repeat="point in vm.selected.highlights track by $index">{{point}}</li>
-        </ul>
-        <div class="tier-actions">
-          <button type="button" class="btn btn-outline" ng-click="vm.previous()" ng-disabled="vm.selected.id === 1">&larr; Previous</button>
-          <button type="button" class="btn btn-primary" ng-click="vm.next()" ng-if="vm.selected.id < 5">Next Step &rarr;</button>
-          <a ui-sref="openfist" class="btn btn-primary" ng-if="vm.selected.id === 5">Experience in OpenFIST</a>
+      <div class="step-card">
+        <div aria-live="polite">
+          <div class="step-content" ng-repeat="step in [vm.selected] track by step.id">
+            <span class="step-pillar">Pillar 0{{step.id}} of 0{{vm.steps.length}}</span>
+            <h2>{{step.name}}</h2>
+            <p class="step-summary">{{step.summary}}</p>
+            <ul class="step-points">
+              <li ng-repeat="point in step.highlights track by $index">{{point}}</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="btn step-prev" ng-click="vm.previous()">&larr; Previous</button>
+          <button type="button" class="btn btn-primary" ng-click="vm.next()">{{vm.isLast() ? 'Restart at ' + vm.steps[0].name + ' ↻' : 'Next Step →'}}</button>
         </div>
       </div>
     </div>

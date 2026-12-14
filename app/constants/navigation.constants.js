@@ -8,7 +8,7 @@
       { label: 'FIST Model', state: 'fist-model' },
       { label: 'Career Nucleus', state: 'career-nucleus' },
       { label: 'About', state: 'about' },
-      { label: 'Contact', state: 'contact', isCta: true }
+      { label: 'Contact', state: 'contact', /*isCta: true*/ }
     ])
     .constant('FOOTER_LINKS', [
       {
