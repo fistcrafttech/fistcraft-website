@@ -16,7 +16,7 @@
         <div class="wheel-center" aria-hidden="true">
           <span class="wheel-step">Step 0{{vm.selected.id}} / 0{{vm.steps.length}}</span>
           <strong class="wheel-name">{{vm.selected.name}}</strong>
-          <span class="wheel-note">then loops back to {{vm.steps[0].name}}</span>
+          <span class="wheel-note" ng-hide="true">then loops back to {{vm.steps[0].name}}</span>
         </div>
 
         <button type="button" class="wheel-node"

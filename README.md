@@ -122,15 +122,15 @@ Link to states with `ui-sref="about"` (or `ui-state="expr"` for dynamic names); 
 
 ## Home hero carousel
 
-`<fc-hero-carousel slides="vm.slides" interval="3000">` shows the slides from `data/home-slides.json`. Each slide has a badge, title + highlighted word, text, up to two action buttons (`state` = ui-router state) and a `visual`:
+`<fc-hero-carousel slides="vm.slides" interval="3000">` shows the slides from `data/home-slides.json`. Each slide has a `label` (shown on its tab), badge, title + highlighted word, text, up to two action buttons (`state` = ui-router state) and a `visual`:
 
 | `visual.type` | Fields |
 |---------------|--------|
-| `pyramid` | `tiers`: labels from top to bottom |
-| `roadmap` | `heading`, `subheading`, `items`: `{ step, label, done }` |
+| `stairs` | `steps`: labels from lowest to highest |
+| `roadmap` | `heading`, `subheading`, `items`: `{ step, label, status }`, where `status` is `done`, `current` or `next` |
 | `compare` | `before` / `after`: `{ title, points }` |
 
-It autoplays every 3 seconds, pauses on hover or keyboard focus, and supports arrows, dots, ←/→ keys and swipe. Autoplay is off for users who prefer reduced motion. Edit the JSON to change the content; no code changes needed.
+It autoplays every 3 seconds, and the line on the active tab fills as the time runs. It pauses on mouse hover, on keyboard focus or with the pause button, and supports tabs, arrows, ←/→ keys and swipe. Autoplay starts off for users who prefer reduced motion; they can press play. Keep slide text under about 18 words so it can be read in time. Edit the JSON to change the content; no code changes needed.
 
 ## Open items
 

@@ -2,21 +2,59 @@
   <h1 class="sr-only">FistCraft: Explore, Plan, Learn, Connect, Act</h1>
   <fc-hero-carousel slides="vm.slides" interval="3000"></fc-hero-carousel>
 
-  <section class="section">
+  <section class="section why">
     <div class="container">
-      <div class="section-header">
-        <span class="badge badge-navy">Why FistCraft</span>
-        <h2>From Career Confusion to Structured Execution</h2>
-        <p>A unified ecosystem built to guide aspirants from initial discovery all the way to measurable career outcomes.</p>
+      <div class="why-header">
+        <h2>From career confusion to a plan you can act on</h2>
+        <p ng-hide="true">FistCraft gives you a method to follow and a free platform to follow it on, from your first idea to your next role.</p>
       </div>
 
-      <div class="grid-3">
-        <div class="card" ng-repeat="item in vm.highlights track by item.title">
-          <div class="card-icon" ng-class="{'navy': $even}">{{item.code}}</div>
-          <h3>{{item.title}}</h3>
-          <p>{{item.description}}</p>
-          <a class="card-link" ui-state="item.state">{{item.linkLabel}} &rarr;</a>
-        </div>
+      <div class="why-grid">
+        <article class="why-card why-challenge reveal">
+          <span class="why-label">The challenge</span>
+          <h3>Many people choose a career without seeing their options</h3>
+          <ul class="why-list">
+            <li>Choices driven by social and peer pressure</li>
+            <li>A mismatch noticed only years later</li>
+            <li>Big goals with no step-by-step plan</li>
+          </ul>
+          <a class="why-link" ui-sref="problem">Read the challenge <span aria-hidden="true">&rarr;</span></a>
+        </article>
+
+        <article class="why-card why-model reveal">
+          <span class="why-label">The method</span>
+          <h3>The FIST Model breaks it into five steps</h3>
+          <p>Work on one step at a time, then loop back and explore again as you grow.</p>
+          <ol class="why-track">
+            <li ng-repeat="step in vm.steps track by step.id">
+              <span class="track-dot" aria-hidden="true">{{step.id}}</span>
+              <span>{{step.name}}</span>
+            </li>
+          </ol>
+          <a class="why-link" ui-sref="fist-model">Walk through the steps <span aria-hidden="true">&rarr;</span></a>
+        </article>
+
+        <article class="why-card why-platform reveal">
+          <div>
+            <span class="why-label">The platform</span>
+            <h3>OpenFIST puts the method in your hands, for free</h3>
+            <a class="why-link" ui-sref="openfist">See what’s inside <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <dl class="why-features">
+            <div>
+              <dt>Discover</dt>
+              <dd>Career options matched to your background, skills and interests.</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>A structured roadmap for one career path at a time.</dd>
+            </div>
+            <div>
+              <dt>Get ready</dt>
+              <dd>Learning links, resume preparation and job readiness resources.</dd>
+            </div>
+          </dl>
+        </article>
       </div>
     </div>
   </section>
@@ -38,6 +76,19 @@
 
       <div class="section-cta">
         <a ui-sref="fist-model" class="btn btn-primary">Dive Into Each Step &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="start">
+    <div class="container start-inner reveal">
+      <div>
+        <h2>Not sure where to begin?</h2>
+        <p>Start with Explore, the first step of the FIST Model, or tell us where you’re stuck.</p>
+      </div>
+      <div class="start-actions">
+        <a ui-sref="fist-model" class="btn btn-primary">Start with Explore</a>
+        <a ui-sref="contact" class="btn btn-outline">Talk to us</a>
       </div>
     </div>
   </section>

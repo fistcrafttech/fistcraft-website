@@ -1,9 +1,8 @@
 <section class="hero-carousel"
+         ng-class="['dir-' + carousel.direction, {'is-playing': carousel.isPlaying()}]"
          role="region"
          aria-roledescription="carousel"
          aria-label="FistCraft highlights"
-         ng-mouseenter="carousel.pause()"
-         ng-mouseleave="carousel.resume()"
          ng-keydown="carousel.onKeydown($event)">
 
   <div class="carousel-track">
@@ -24,18 +23,19 @@
             <a ng-repeat="action in slide.actions track by action.state"
                ui-state="action.state"
                class="btn"
-               ng-class="action.primary ? 'btn-primary' : 'btn-outline'">{{action.label}}</a>
+               ng-class="action.primary ? 'btn-primary' : 'btn-ghost'">{{action.label}}</a>
           </div>
         </div>
 
         <div class="slide-visual" ng-switch="slide.visual.type" aria-hidden="true">
 
-          <div class="visual-pyramid" ng-switch-when="pyramid">
-            <div class="pyramid-tier"
-                 ng-repeat="tier in slide.visual.tiers track by $index"
-                 ng-class="{'tier-base': $last}"
-                 ng-style="{'width': (48 + $index * 13) + '%', 'animation-delay': ($index * 90) + 'ms'}">
-              {{tier}}
+          <div class="visual-stairs" ng-switch-when="stairs">
+            <div class="stair"
+                 ng-repeat="step in slide.visual.steps track by $index"
+                 ng-class="{'stair-top': $last}"
+                 ng-style="{'height': (28 + $index * 18) + '%', 'animation-delay': (200 + $index * 90) + 'ms'}">
+              <span class="stair-name">{{step}}</span>
+              <span class="stair-num">{{$index + 1}}</span>
             </div>
           </div>
 
@@ -45,12 +45,15 @@
               <small>{{slide.visual.subheading}}</small>
             </div>
             <ul class="roadmap-list">
-              <li ng-repeat="item in slide.visual.items track by item.step" ng-class="{'is-done': item.done}">
-                <span class="roadmap-dot">{{item.done ? '✓' : $index + 1}}</span>
+              <li ng-repeat="item in slide.visual.items track by item.step"
+                  ng-class="'is-' + item.status"
+                  ng-style="{'animation-delay': (250 + $index * 90) + 'ms'}">
+                <span class="roadmap-dot">{{item.status === 'done' ? '✓' : $index + 1}}</span>
                 <span class="roadmap-text">
                   <strong>{{item.step}}</strong>
                   <small>{{item.label}}</small>
                 </span>
+                <span class="roadmap-tag" ng-if="item.status === 'current'">In progress</span>
               </li>
             </ul>
           </div>
@@ -62,7 +65,6 @@
                 <li ng-repeat="point in slide.visual.before.points track by $index">{{point}}</li>
               </ul>
             </div>
-            <div class="compare-arrow">&rarr;</div>
             <div class="compare-card compare-after">
               <strong>{{slide.visual.after.title}}</strong>
               <ul>
@@ -76,17 +78,29 @@
     </div>
   </div>
 
-  <div class="container carousel-controls">
-    <button type="button" class="carousel-arrow" ng-click="carousel.prev()" aria-label="Previous slide">&larr;</button>
-    <div class="carousel-dots">
+  <div class="container carousel-bar">
+    <div class="carousel-tabs">
       <button type="button"
-              class="carousel-dot"
+              class="carousel-tab"
               ng-repeat="slide in carousel.slides track by slide.id"
               ng-class="{'is-active': carousel.isActive($index)}"
               ng-click="carousel.goTo($index)"
-              aria-label="Go to slide {{$index + 1}}"
-              aria-current="{{carousel.isActive($index)}}"></button>
+              aria-label="Slide {{$index + 1}}: {{slide.label}}"
+              aria-current="{{carousel.isActive($index)}}">
+        <span class="tab-line"><span class="tab-fill" ng-style="{'animation-duration': carousel.delay + 'ms'}"></span></span>
+        <span class="tab-label">{{slide.label}}</span>
+      </button>
     </div>
-    <button type="button" class="carousel-arrow" ng-click="carousel.next()" aria-label="Next slide">&rarr;</button>
+    <div class="carousel-buttons">
+      <button type="button" class="carousel-button" ng-click="carousel.prev()" aria-label="Previous slide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      </button>
+      <button type="button" class="carousel-button" ng-click="carousel.togglePlay()" aria-label="{{carousel.stopped ? 'Play slides' : 'Pause slides'}}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path ng-attr-d="{{carousel.stopped ? 'M8 5l11 7-11 7z' : 'M9 6v12M15 6v12'}}"></path></svg>
+      </button>
+      <button type="button" class="carousel-button" ng-click="carousel.next()" aria-label="Next slide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+      </button>
+    </div>
   </div>
 </section>

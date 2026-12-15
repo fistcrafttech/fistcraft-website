@@ -25,46 +25,50 @@
     var vm = this;
     var timer = null;
     var touchStartX = null;
+    var hovered = false;
+    var focused = false;
     var SWIPE_THRESHOLD = 40;
-    var reduceMotion = !!($window.matchMedia && $window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var DEFAULT_DELAY = 6000;
+    var listeners = {
+      pointerenter: onPointerEnter,
+      pointerleave: onPointerLeave,
+      focusin: onFocusIn,
+      focusout: onFocusOut,
+      touchstart: onTouchStart,
+      touchend: onTouchEnd
+    };
 
     vm.current = 0;
-    vm.paused = false;
+    vm.direction = 'next';
+    vm.stopped = !!($window.matchMedia && $window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     vm.$onInit = function () {
-      vm.delay = parseInt(vm.interval, 10) || 6000;
-      $element.on('focusin', onFocusIn);
-      $element.on('focusout', onFocusOut);
-      $element.on('touchstart', onTouchStart);
-      $element.on('touchend', onTouchEnd);
-      start();
+      vm.delay = parseInt(vm.interval, 10) || DEFAULT_DELAY;
+      angular.forEach(listeners, function (handler, name) { $element.on(name, handler); });
+      sync();
     };
 
     vm.$onDestroy = function () {
       stop();
-      $element.off('focusin', onFocusIn);
-      $element.off('focusout', onFocusOut);
-      $element.off('touchstart', onTouchStart);
-      $element.off('touchend', onTouchEnd);
+      angular.forEach(listeners, function (handler, name) { $element.off(name, handler); });
     };
 
     vm.goTo = function (index) {
-      var count = vm.slides.length;
-      vm.current = (index + count) % count;
-      restart();
+      if (index !== vm.current) {
+        show(index, index > vm.current ? 'next' : 'prev');
+      }
     };
 
-    vm.next = function () { vm.goTo(vm.current + 1); };
-    vm.prev = function () { vm.goTo(vm.current - 1); };
+    vm.next = function () { show(vm.current + 1, 'next'); };
+    vm.prev = function () { show(vm.current - 1, 'prev'); };
 
-    vm.pause = function () {
-      vm.paused = true;
-      stop();
-    };
-
-    vm.resume = function () {
-      vm.paused = false;
-      start();
+    vm.togglePlay = function () {
+      vm.stopped = !vm.stopped;
+      if (!vm.stopped) {
+        hovered = false;
+        focused = false;
+      }
+      sync();
     };
 
     vm.onKeydown = function (event) {
@@ -75,17 +79,21 @@
       }
     };
 
-    vm.isActive = function (index) {
-      return index === vm.current;
-    };
+    vm.isActive = function (index) { return index === vm.current; };
+    vm.isPlaying = function () { return timer !== null; };
 
-    function start() {
-      if (reduceMotion || timer || !vm.slides || vm.slides.length < 2) {
-        return;
+    function show(index, direction) {
+      var count = vm.slides.length;
+      vm.direction = direction;
+      vm.current = (index + count) % count;
+      sync();
+    }
+
+    function sync() {
+      stop();
+      if (!vm.stopped && !hovered && !focused && vm.slides && vm.slides.length > 1) {
+        timer = $interval(vm.next, vm.delay, 1);
       }
-      timer = $interval(function () {
-        vm.current = (vm.current + 1) % vm.slides.length;
-      }, vm.delay);
     }
 
     function stop() {
@@ -95,23 +103,31 @@
       }
     }
 
-    function restart() {
-      stop();
-      if (!vm.paused) {
-        start();
+    function onPointerEnter(event) {
+      if (event.pointerType === 'mouse') {
+        hovered = true;
+        $scope.$applyAsync(sync);
+      }
+    }
+
+    function onPointerLeave() {
+      if (hovered) {
+        hovered = false;
+        $scope.$applyAsync(sync);
       }
     }
 
     function onFocusIn(event) {
-      var target = event.target;
-      if (target.matches && target.matches(':focus-visible')) {
-        $scope.$applyAsync(vm.pause);
+      if (!focused && event.target.matches(':focus-visible')) {
+        focused = true;
+        $scope.$applyAsync(sync);
       }
     }
 
     function onFocusOut(event) {
-      if (!$element[0].contains(event.relatedTarget)) {
-        $scope.$applyAsync(vm.resume);
+      if (focused && !$element[0].contains(event.relatedTarget)) {
+        focused = false;
+        $scope.$applyAsync(sync);
       }
     }
 
