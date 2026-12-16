@@ -135,4 +135,12 @@ It autoplays every 3 seconds, and the line on the active tab fills as the time r
 ## Open items
 
 - **Career Nucleus:** placeholder content; waiting on the product definition.
-- **Contact form:** `ContactService.submit` (`app/services/contact.service.js`) is a stub; connect it to a real endpoint.
+- **Contact form:** see "Contact form email" below.
+
+## Contact form email
+
+The contact form posts to [FormSubmit](https://formsubmit.co), which emails each message to the address in `APP_CONFIG.contact.recipient` (`app/app.module.js`). Name, email and message are sent; replying to the email replies to the sender. A hidden `website` field catches spam bots: if it is filled in, the message is dropped.
+
+- **First-time activation:** the first message triggers an "Activate Form" email from FormSubmit to the recipient. Click the link in it; until then messages are not delivered and the form shows an error.
+- **Hide the address (recommended):** after activation, FormSubmit emails a random alias string. Put it in `recipient` instead of the email address so the address is not visible in the site's source.
+- **Change the recipient:** edit `recipient` and bump `VERSION`; the new address must be activated the same way.

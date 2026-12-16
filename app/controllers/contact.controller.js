@@ -9,7 +9,6 @@
   function ContactController(ContactService) {
     var vm = this;
 
-    vm.topics = ['General enquiry', 'FIST Model', 'OpenFIST', 'Career Nucleus', 'Partnership'];
     vm.form = emptyForm();
     vm.sending = false;
     vm.submitted = false;
@@ -43,7 +42,7 @@
     };
 
     function emptyForm() {
-      return { name: '', email: '', topic: null, message: '' };
+      return { name: '', email: '', message: '', website: '' };
     }
   }
 })();

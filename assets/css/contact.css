@@ -19,7 +19,6 @@
 .page-contact label { font-weight: 600; font-size: 0.9rem; color: var(--navy-900); }
 
 .page-contact input,
-.page-contact select,
 .page-contact textarea {
   width: 100%;
   padding: 0.75rem 0.9rem;
@@ -32,7 +31,6 @@
 .page-contact textarea { resize: vertical; }
 
 .page-contact input:focus,
-.page-contact select:focus,
 .page-contact textarea:focus {
   outline: none;
   border-color: var(--orange-500);
@@ -42,6 +40,14 @@
 .page-contact .ng-invalid.ng-touched { border-color: var(--danger); }
 .page-contact .field-error { color: var(--danger); font-size: 0.82rem; font-weight: 600; }
 .page-contact .btn-block { width: 100%; }
+
+.page-contact .form-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 
 .page-contact .form-success { text-align: center; padding: 1.5rem 0; }
 .page-contact .form-success h3 { color: var(--success); }

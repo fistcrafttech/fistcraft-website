@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.0.4';
+  var VERSION = '1.0.5';
 
   function versioned(path) {
     return path + '?v=' + VERSION;
@@ -16,7 +16,12 @@
       version: VERSION,
       tagline: 'EXPLORE • PLAN • LEARN • CONNECT • ACT',
       titleSuffix: ' | FistCraft',
-      dataPath: 'data/'
+      dataPath: 'data/',
+      contact: {
+        endpoint: 'https://formsubmit.co/ajax/',
+        recipient: 'info.fistcraft@gmail.com',
+        subject: 'New message from the FistCraft website'
+      }
     })
     .constant('versioned', versioned)
     .config(configureApp)
